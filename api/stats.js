@@ -1,4 +1,4 @@
-const { getDb, cors } = require('../_db');
+const { getDb, cors } = require('./_db');
 
 module.exports = async (req, res) => {
   cors(res);

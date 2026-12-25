@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amal Kora — আমল করা | কুরআন, হাদিস, ঈসালে সাওয়াব ও তাসবীহ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #041911;
+      --card: #0a2a1e;
+      --green: #147a52;
+      --gold: #e8c766;
+      --text: #f3f7f4;
+      --muted: #a9bdb3;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Hind Siliguri', system-ui, sans-serif;
+      background: radial-gradient(circle at top center, #0d3e2b 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 24px 20px 64px; }
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 0 28px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 20px; color: var(--gold); }
+    .brand-badge {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: linear-gradient(135deg, #1b8c60, #093c28);
+      border: 1.5px solid rgba(232,199,102,0.5);
+      display: grid; place-items: center; font-size: 20px;
+    }
+    .live-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(232,199,102,0.12); border: 1px solid rgba(232,199,102,0.35);
+      padding: 6px 14px; border-radius: 999px; font-size: 13px; color: var(--gold);
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #34d399; box-shadow: 0 0 10px #34d399; }
+    .hero {
+      text-align: center; padding: 36px 16px 42px;
+      background: linear-gradient(180deg, rgba(20,122,82,0.18), rgba(10,42,30,0.45));
+      border: 1px solid rgba(232,199,102,0.22); border-radius: 28px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+    }
+    .hero h1 { font-size: clamp(28px, 5vw, 46px); font-weight: 700; margin-bottom: 12px; }
+    .hero h1 span { color: var(--gold); }
+    .hero p { max-width: 640px; margin: 0 auto 26px; color: var(--muted); font-size: 16.5px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; align-items: center; }
+    .btn-dl {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: linear-gradient(135deg, #f3d98a, #cca03c);
+      color: #0b1c15; font-weight: 700; font-size: 17px;
+      padding: 15px 30px; border-radius: 16px; text-decoration: none;
+      box-shadow: 0 12px 30px rgba(232,199,102,0.28);
+      transition: transform .15s ease;
+    }
+    .btn-dl:hover { transform: translateY(-2px); }
+    .ver-info { font-size: 13px; color: var(--muted); margin-top: 12px; }
+    .stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px; margin: 28px 0 40px;
+    }
+    .stat-card {
+      background: var(--card); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 20px; padding: 20px; text-align: center;
+    }
+    .stat-num { font-size: 30px; font-weight: 700; color: var(--gold); }
+    .stat-lbl { font-size: 13.5px; color: var(--muted); }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .feat {
+      background: var(--card); border: 1px solid rgba(232,199,102,0.16);
+      border-radius: 20px; padding: 22px;
+    }
+    .feat h3 { color: var(--gold); font-size: 17px; margin-bottom: 6px; }
+    .feat p { color: var(--muted); font-size: 14px; }
+    footer { text-align: center; margin-top: 48px; color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <div class="brand">
+        <div class="brand-badge">☪</div>
+        <div>Amal Kora · আমল করা</div>
+      </div>
+      <div class="live-pill">
+        <span class="dot"></span>
+        <span>লাইভ ইউজার: <strong id="liveCount">...</strong></span>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <h1>প্রতিদিন ১৫ মিনিট আমলের সাথে <span>জীবন গড়ি</span></h1>
+      <p>
+        সম্পূর্ণ অফলাইন কুরআন (শব্দে শব্দে বাংলা অর্থ ও বিস্তারিত তাফসির), ৮টি প্রসিদ্ধ হাদিসের কিতাব,
+        ঈসালে সাওয়াব, ৩ডি তাসবীহ, হিফজ রিভিশন এবং ১৬১+ মাসনূন দোয়া ও জিকির — সবকিছু এক অ্যাপে।
+      </p>
+      <div class="cta-row">
+        <a id="dlBtn" class="btn-dl" href="#" target="_blank" rel="noopener">
+          <span>⬇ অ্যান্ড্রয়েড অ্যাপ ডাউনলোড (APK)</span>
+        </a>
+      </div>
+      <div class="ver-info" id="verText">সর্বশেষ ভার্সন লোড হচ্ছে...</div>
+    </section>
+
+    <section class="stats">
+      <div class="stat-card">
+        <div class="stat-num" id="statInstalls">—</div>
+        <div class="stat-lbl">মোট ইনস্টলকৃত ফোন (লাইভ)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="statActive">—</div>
+        <div class="stat-lbl">গত ২৪ ঘণ্টায় সক্রিয়</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">৩৫,৯৬৯+</div>
+        <div class="stat-lbl">বাংলা হাদিস (৮ কিতাব)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">৬,২৩৬</div>
+        <div class="stat-lbl">শব্দার্থ ও তাফসিরসহ আয়াত</div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="feat">
+        <h3>📖 তাজউইদ ও তাফসিরসহ কুরআন</h3>
+        <p>১১৪টি সূরার প্রতিটির শব্দে শব্দে বাংলা অর্থ, ব্যাকরণ বিশ্লেষণ, তাফসিরে ইবনে কাসির ও আবু বকর যাকারিয়া।</p>
+      </div>
+      <div class="feat">
+        <h3>🤲 ঈসালে সাওয়াব ট্র্যাকার</h3>
+        <p>মরহুম মা-বাবা বা প্রিয়জনের জন্য দুরুদ-ইস্তিগফারের বড় লক্ষ্যকে দৈনিক ভাগে শেষ করে সওয়াব বখশিয়ে দিন।</p>
+      </div>
+      <div class="feat">
+        <h3>📿 ৩ডি তাসবীহ ও হিফজ রিভিশন</h3>
+        <p>বাস্তবসম্মত ৩ডি তাসবীহ, সূরা-পারা ভিত্তিক হিফজ অনুশীলন এবং আয়াত প্রতি ট্যাপ কাউন্টার।</p>
+      </div>
+      <div class="feat">
+        <h3>☁ ক্লাউড সিঙ্ক ও রিমাইন্ডার</h3>
+        <p>লগইন করলে আপনার সব আমল ও তাসবিহ MongoDB ক্লাউডে সুরক্ষিত থাকবে; আপডেট করলেও ডেটা হারাবে না।</p>
+      </div>
+    </section>
+
+    <footer>
+      Amal Kora · Taskkora Ecosystem · সম্পূর্ণ বিজ্ঞাপনমুক্ত ও বিনামূল্যে
+    </footer>
+  </div>
+
+  <script>
+    function toBn(n) {
+      const d = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+      return String(n).replace(/\d/g, x => d[x]);
+    }
+
+    async function loadLive() {
+      try {
+        const s = await fetch('/api/stats').then(r => r.json());
+        if (typeof s.totalInstalls === 'number') {
+          document.getElementById('liveCount').textContent = toBn(s.totalInstalls);
+          document.getElementById('statInstalls').textContent = toBn(s.totalInstalls);
+          document.getElementById('statActive').textContent = toBn(s.activeToday || 0);
+        }
+      } catch {}
+
+      try {
+        const v = await fetch('/api/app/version').then(r => r.json());
+        const btn = document.getElementById('dlBtn');
+        const vt = document.getElementById('verText');
+        if (v.apkUrl) {
+          btn.href = v.apkUrl;
+          vt.textContent = `সর্বশেষ ভার্সন: v${v.latestVersion} (বিল্ড ${toBn(v.latestBuild)}) · বিনামূল্যে ডাউনলোড`;
+        } else {
+          vt.textContent = `ভার্সন: v${v.latestVersion} · GitHub Release APK লিংক সেট করুন`;
+        }
+      } catch {}
+    }
+
+    loadLive();
+    setInterval(loadLive, 30000);
+  </script>
+</body>
+</html>

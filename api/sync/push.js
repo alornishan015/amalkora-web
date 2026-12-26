@@ -7,25 +7,27 @@ module.exports = async (req, res) => {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
 
   const claims = verifyToken(req);
-  if (!claims) return res.status(401).json({ error: 'অনুগ্রহ করে আবার লগইন করুন' });
+  const { backupJson, points, deviceId } = req.body || {};
+  const cleanDev = typeof deviceId === 'string' ? deviceId.trim() : '';
+  const syncKey = claims ? claims.uid : (cleanDev.length >= 8 ? `device:${cleanDev}` : '');
+
+  if (!syncKey) return res.status(401).json({ error: 'অনুগ্রহ করে লগইন করুন অথবা ডিভাইস আইডি দিন' });
+  if (!backupJson) return res.status(400).json({ error: 'backupJson required' });
 
   try {
-    const { backupJson, points } = req.body || {};
-    if (!backupJson) return res.status(400).json({ error: 'backupJson required' });
-
     const db = await getDb();
     await db.collection('user_sync').updateOne(
-      { userId: claims.uid },
-      { $set: { userId: claims.uid, backupJson, updatedAt: new Date() } },
+      { userId: syncKey },
+      { $set: { userId: syncKey, deviceId: cleanDev || null, backupJson, updatedAt: new Date() } },
       { upsert: true }
     );
-    if (typeof points === 'number' && points >= 0) {
+    if (claims && typeof points === 'number' && points >= 0) {
       await db.collection('users').updateOne(
         { _id: new ObjectId(claims.uid) },
         { $max: { points } }
       );
     }
-    return res.status(200).json({ ok: true, updatedAt: new Date().toISOString() });
+    return res.status(200).json({ ok: true, syncKey, updatedAt: new Date().toISOString() });
   } catch (e) {
     return res.status(500).json({ error: e.message });
   }

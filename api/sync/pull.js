@@ -5,11 +5,17 @@ module.exports = async (req, res) => {
   if (req.method === 'OPTIONS') return res.status(200).end();
 
   const claims = verifyToken(req);
-  if (!claims) return res.status(401).json({ error: 'অনুগ্রহ করে আবার লগইন করুন' });
+  const cleanDev = typeof (req.query && req.query.deviceId) === 'string' ? req.query.deviceId.trim() : '';
+  const syncKey = claims ? claims.uid : (cleanDev.length >= 8 ? `device:${cleanDev}` : '');
+
+  if (!syncKey) return res.status(401).json({ error: 'অনুগ্রহ করে লগইন করুন অথবা ডিভাইস আইডি দিন' });
 
   try {
     const db = await getDb();
-    const doc = await db.collection('user_sync').findOne({ userId: claims.uid });
+    let doc = await db.collection('user_sync').findOne({ userId: syncKey });
+    if (!doc && claims && cleanDev.length >= 8) {
+      doc = await db.collection('user_sync').findOne({ userId: `device:${cleanDev}` });
+    }
     if (!doc) return res.status(200).json({ found: false });
     return res.status(200).json({ found: true, backupJson: doc.backupJson, updatedAt: doc.updatedAt });
   } catch (e) {
